@@ -1,0 +1,6 @@
+{
+  "name": "Boletín Hípico",
+  "description": "Soluciones profesionales para el mundo ecuestre: organización y secretaría de concursos, gestión integral, comunicación, diseño gráfico y desarrollo digital.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

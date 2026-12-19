@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --color-earth-950: #1A1410;
+  --color-earth-900: #241C16;
+  --color-earth-800: #3D2E22;
+  --color-earth-700: #554233;
+  --color-earth-600: #6E5846;
+
+  --color-sand-50: #F8F6F2;
+  --color-sand-100: #F1ECE4;
+  --color-sand-200: #E5DDD0;
+  --color-sand-300: #D4C8B6;
+
+  --color-copper-600: #8C6335;
+  --color-copper-500: #A67B49;
+  --color-copper-400: #C49B68;
+
+  --color-ink-900: #1F1B17;
+  --color-ink-700: #463E36;
+  --color-ink-600: #5E544B;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--color-sand-50);
+    color: var(--color-ink-900);
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-serif);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-copper-600);
+    outline-offset: 2px;
+  }
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Subtle compositor-only fade-in animation respecting reduced motion */
+@keyframes editorial-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-editorial-in {
+  animation: editorial-fade-up 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-editorial-in {
+    animation: none;
+  }
+}
